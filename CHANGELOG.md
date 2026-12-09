@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Upgrade notes
+- `gateway_connection_protocol` now takes effect. Before this release the module never passed it to
+  Azure, so every IPsec connection on VpnGw1 to VpnGw3 (and the AZ SKUs) ran IKEv2 whatever the input
+  said. `connection_protocol` forces a new resource: if you set `gateway_connection_protocol = "IKEv1"`,
+  upgrading destroys and recreates the connection as IKEv1, with downtime until the on-premises device
+  is reconfigured. To keep the running connection, set `IKEv2` or remove the input (default `IKEv2`)
+  before you upgrade. IKEv1 is legacy; use it only for devices without IKEv2.
+- `local_networks` entries need a non-empty `shared_key` unless `gateway_connection_type` is
+  `ExpressRoute`. A missing key now fails at plan instead of at apply.
+
 ## [v2.0.0] - 2026-04-22
 ### :bug: Bug Fixes
 - [`4fca6f8`](https://github.com/terraform-az-modules/terraform-azurerm-vpn/commit/4fca6f85491b7e29f13c88e5fc98733009afd613) - consolidate versions.tf, remove provider_meta, upgrade to azurerm >= 4.0 *(commit by [@anmolnagpal](https://github.com/anmolnagpal))*

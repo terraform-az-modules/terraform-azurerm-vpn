@@ -248,7 +248,7 @@ variable "peer_virtual_network_gateway_id" {
 }
 
 variable "gateway_connection_protocol" {
-  description = "The IKE protocol version of IPsec connections on VpnGw1 to VpnGw3 and VpnGw1AZ to VpnGw3AZ gateways. Possible values are IKEv1 and IKEv2. Defaults to IKEv2"
+  description = "The IKE protocol version of IPsec connections on VpnGw1 to VpnGw3 and VpnGw1AZ to VpnGw3AZ gateways. Possible values are IKEv2 and IKEv1. IKEv1 is legacy, use it only for on-premises devices without IKEv2. Defaults to IKEv2. Changing it replaces the connection"
   default     = "IKEv2"
   type        = string
 

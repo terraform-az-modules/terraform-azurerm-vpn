@@ -34,6 +34,15 @@ providers:
 description: |-
   Terraform module to create and manage VPN on Azure.
 
+  ### Upgrade notes
+
+  - `gateway_connection_protocol` now takes effect (before, the module never passed it to Azure and
+    every IPsec connection ran IKEv2). The argument forces a new resource: with `IKEv1` set, upgrading
+    recreates the connection as IKEv1. To keep the running connection, set `IKEv2` or remove the input
+    before you upgrade. IKEv1 is legacy; use it only for devices without IKEv2.
+  - `local_networks` entries need a non-empty `shared_key` unless `gateway_connection_type` is
+    `ExpressRoute`.
+
 usage: |-
   ### Example
 
