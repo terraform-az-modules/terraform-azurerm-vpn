@@ -14,7 +14,7 @@ locals {
 ##-----------------------------------------------------------------------------
 module "resource_group" {
   source      = "terraform-az-modules/resource-group/azurerm"
-  version     = "1.0.3"
+  version     = "1.0.4"
   name        = local.name
   environment = local.environment
   label_order = ["name", "environment", "location"]
@@ -28,7 +28,7 @@ module "resource_group" {
 ##-----------------------------------------------------------------------------
 module "vnet" {
   source              = "terraform-az-modules/vnet/azurerm"
-  version             = "1.0.3"
+  version             = "1.0.4"
   name                = local.name
   environment         = local.environment
   resource_group_name = module.resource_group.resource_group_name
@@ -42,7 +42,7 @@ module "vnet" {
 ##-----------------------------------------------------------------------------
 module "subnet" {
   source               = "terraform-az-modules/subnet/azurerm"
-  version              = "1.0.1"
+  version              = "1.0.4"
   environment          = local.environment
   resource_group_name  = module.resource_group.resource_group_name
   location             = module.resource_group.resource_group_location
@@ -50,17 +50,7 @@ module "subnet" {
   subnets = [{
     name            = "GatewaySubnet"
     subnet_prefixes = ["10.0.1.0/24"]
-    route_table     = "rt-test"
   }]
-
-  enable_route_table = true
-  route_tables = [
-    {
-      name           = "rt-test"
-      address_prefix = "0.0.0.0/0"
-      next_hop_type  = "Internet"
-    }
-  ]
 }
 
 ##-----------------------------------------------------------------------------
@@ -68,7 +58,7 @@ module "subnet" {
 ##-----------------------------------------------------------------------------
 module "log-analytics" {
   source                      = "terraform-az-modules/log-analytics/azurerm"
-  version                     = "1.0.2"
+  version                     = "2.1.1"
   name                        = local.name
   environment                 = local.environment
   location                    = module.resource_group.resource_group_location
@@ -76,10 +66,7 @@ module "log-analytics" {
   log_analytics_workspace_sku = "PerGB2018"
   retention_in_days           = 90
   daily_quota_gb              = "-1"
-  internet_ingestion_enabled  = true
-  internet_query_enabled      = true
   resource_group_name         = module.resource_group.resource_group_name
-  log_analytics_workspace_id  = module.log-analytics.workspace_id
 }
 
 ##-----------------------------------------------------------------------------

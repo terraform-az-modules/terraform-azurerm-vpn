@@ -104,7 +104,7 @@ resource "azurerm_virtual_network_gateway" "vpngw2" {
     for_each = var.enable_active_active ? [true] : []
     content {
       name                          = var.aa_ip_configuration_name
-      public_ip_address_id          = azurerm_public_ip.pip_gw.id
+      public_ip_address_id          = azurerm_public_ip.pip_gw[0].id
       private_ip_address_allocation = "Dynamic"
       subnet_id                     = var.subnet_id
     }
@@ -151,7 +151,7 @@ resource "azurerm_local_network_gateway" "localgw" {
 ## Virtual Network Gateway Connection
 ##-----------------------------------------------------------------------------
 resource "azurerm_virtual_network_gateway_connection" "az-hub-onprem" {
-  count                           = var.enable && var.gateway_connection_type == "ExpressRoute" ? 1 : length(var.local_networks)
+  count                           = var.enable ? (var.gateway_connection_type == "ExpressRoute" ? 1 : length(var.local_networks)) : 0
   name                            = var.gateway_connection_type == "ExpressRoute" ? "localgw-expressroute-connection" : "localgw-connection-${var.local_networks[count.index].local_gw_name}"
   location                        = var.location
   resource_group_name             = var.resource_group_name
