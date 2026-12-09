@@ -255,3 +255,34 @@ resource "azurerm_monitor_diagnostic_setting" "pip_gw" {
     ignore_changes = [log_analytics_destination_type]
   }
 }
+
+##-----------------------------------------------------------------------------
+## Following resource will deploy diagnostic setting for the second public IP
+## of an active-active gateway.
+##-----------------------------------------------------------------------------
+resource "azurerm_monitor_diagnostic_setting" "pip_gw_aa" {
+  count                          = var.enable && var.diagnostic_setting_enable && local.active_active ? 1 : 0
+  name                           = var.resource_position_prefix ? format("pip-gw-aa-diagnostic-log-%s", local.name) : format("%s-pip-gw-aa-diagnostic-log", local.name)
+  target_resource_id             = azurerm_public_ip.pip_gw_aa[0].id
+  storage_account_id             = var.storage_account_id
+  eventhub_name                  = var.eventhub_name
+  eventhub_authorization_rule_id = var.eventhub_authorization_rule_id
+  log_analytics_workspace_id     = var.log_analytics_workspace_id
+  log_analytics_destination_type = var.log_analytics_destination_type
+  dynamic "enabled_log" {
+    for_each = var.log_category_pip
+    content {
+      category = enabled_log.value
+    }
+  }
+
+  dynamic "enabled_metric" {
+    for_each = var.metric_enabled ? ["AllMetrics"] : []
+    content {
+      category = "AllMetrics"
+    }
+  }
+  lifecycle {
+    ignore_changes = [log_analytics_destination_type]
+  }
+}

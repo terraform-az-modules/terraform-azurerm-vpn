@@ -197,8 +197,13 @@ Sensitive because each entry carries the connection's shared key.
 - `local_gw_name` - (Required) Name suffix of the local network gateway and its connection.
 - `local_gateway_address` - (Required) Public IP address of the on-premises VPN device.
 - `local_address_space` - (Optional) Address prefixes of the on-premises network. Default `[]`.
-- `shared_key` - (Optional) IPsec shared key of the connection.
+- `shared_key` - (Optional) IPsec shared key of the connection. Required unless `gateway_connection_type` is `ExpressRoute`.
 EOT
+
+  validation {
+    condition     = var.gateway_connection_type == "ExpressRoute" || alltrue([for n in var.local_networks : try(length(trimspace(n.shared_key)) > 0, false)])
+    error_message = "Every local_networks entry needs a non-empty shared_key unless gateway_connection_type is ExpressRoute."
+  }
 }
 
 variable "local_bgp_settings" {

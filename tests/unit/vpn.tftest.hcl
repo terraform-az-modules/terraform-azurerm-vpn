@@ -51,7 +51,7 @@ run "defaults" {
   }
 
   assert {
-    condition     = length(azurerm_monitor_diagnostic_setting.main) == 0 && length(azurerm_monitor_diagnostic_setting.pip_gw) == 0 && length(azurerm_monitor_diagnostic_setting.this) == 0
+    condition     = length(azurerm_monitor_diagnostic_setting.main) == 0 && length(azurerm_monitor_diagnostic_setting.pip_gw) == 0 && length(azurerm_monitor_diagnostic_setting.pip_gw_aa) == 0 && length(azurerm_monitor_diagnostic_setting.this) == 0
     error_message = "Diagnostic settings are off by default."
   }
 
@@ -283,8 +283,10 @@ run "certificate_active_active" {
   command = apply
 
   variables {
-    certification_enable = true
-    enable_active_active = true
+    certification_enable       = true
+    enable_active_active       = true
+    diagnostic_setting_enable  = true
+    log_analytics_workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app-test/providers/Microsoft.OperationalInsights/workspaces/log-app-test"
     vpn_client_configuration_c = {
       address_space        = "172.16.201.0/24"
       vpn_client_protocols = ["OpenVPN", "IkeV2"]
@@ -317,6 +319,51 @@ run "certificate_active_active" {
   assert {
     condition     = output.resource_id == azurerm_virtual_network_gateway.vpngw2[0].id && output.name == azurerm_virtual_network_gateway.vpngw2[0].name
     error_message = "resource_id and name point at the certificate gateway."
+  }
+
+  assert {
+    condition     = length(azurerm_monitor_diagnostic_setting.pip_gw_aa) == 1 && azurerm_monitor_diagnostic_setting.pip_gw_aa[0].target_resource_id == azurerm_public_ip.pip_gw_aa[0].id
+    error_message = "The active-active public IP gets its own diagnostic setting."
+  }
+
+  assert {
+    condition     = length(azurerm_monitor_diagnostic_setting.pip_gw) == 1 && azurerm_monitor_diagnostic_setting.pip_gw[0].target_resource_id == azurerm_public_ip.pip_gw[0].id
+    error_message = "The primary public IP keeps its diagnostic setting."
+  }
+}
+
+run "ipsec_connection_without_shared_key_rejected" {
+  command = plan
+
+  variables {
+    sts_vpn = true
+    local_networks = [{
+      local_gw_name         = "onpremise"
+      local_gateway_address = "203.0.113.10"
+      local_address_space   = ["10.100.0.0/16"]
+    }]
+  }
+
+  expect_failures = [var.local_networks]
+}
+
+run "expressroute_connection_without_shared_key_allowed" {
+  command = plan
+
+  variables {
+    sts_vpn                  = true
+    gateway_type             = "ExpressRoute"
+    gateway_connection_type  = "ExpressRoute"
+    express_route_circuit_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app-test/providers/Microsoft.Network/expressRouteCircuits/erc-app-test"
+    local_networks = [{
+      local_gw_name         = "onpremise"
+      local_gateway_address = "203.0.113.10"
+    }]
+  }
+
+  assert {
+    condition     = length(azurerm_virtual_network_gateway_connection.az-hub-onprem) == 1
+    error_message = "An ExpressRoute connection needs no shared_key."
   }
 }
 

@@ -12,7 +12,7 @@ variable "vpn_gw_sku" {
 variable "diagnostic_setting_enable" {
   type        = bool
   default     = false
-  description = "DEPRECATED: use `diagnostic_settings`. Creates one diagnostic setting on the gateway and one on its primary public IP, sending to `log_analytics_workspace_id`, `storage_account_id` or the event hub inputs below. Removed in the next major release."
+  description = "DEPRECATED: use `diagnostic_settings`. Creates one diagnostic setting on the gateway and one on each of its public IPs (two when active-active), sending to `log_analytics_workspace_id`, `storage_account_id` or the event hub inputs below. Removed in the next major release."
 }
 
 variable "log_analytics_workspace_id" {
