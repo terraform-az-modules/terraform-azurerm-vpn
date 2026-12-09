@@ -1,60 +1,88 @@
+## Modules
+
+| Name | Source | Version |
+|------|--------|---------|
+| <a name="module_labels"></a> [labels](#module\_labels) | terraform-az-modules/tags/azurerm | 1.0.2 |
+
+## Resources
+
+| Name | Type |
+|------|------|
+| [azurerm_local_network_gateway.localgw](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/local_network_gateway) | resource |
+| [azurerm_management_lock.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/management_lock) | resource |
+| [azurerm_monitor_diagnostic_setting.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
+| [azurerm_monitor_diagnostic_setting.pip_gw](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
+| [azurerm_monitor_diagnostic_setting.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
+| [azurerm_public_ip.pip_gw](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/public_ip) | resource |
+| [azurerm_public_ip.pip_gw_aa](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/public_ip) | resource |
+| [azurerm_role_assignment.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
+| [azurerm_virtual_network_gateway.vpngw](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network_gateway) | resource |
+| [azurerm_virtual_network_gateway.vpngw2](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network_gateway) | resource |
+| [azurerm_virtual_network_gateway_connection.az-hub-onprem](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network_gateway_connection) | resource |
+
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| aa\_ip\_configuration\_name | Name for the active-active ip\_configuration | `string` | `"vnetGatewayAAConfig"` | no |
-| certification\_enable | Set to false to prevent the module from creating certificate resources. | `bool` | `false` | no |
-| custom\_name | Override default naming convention | `string` | `null` | no |
-| deployment\_mode | Specifies how the infrastructure/resource is deployed | `string` | `"terraform"` | no |
-| diagnostic\_setting\_enable | n/a | `bool` | `false` | no |
-| enable | Flag to control the module creation. | `bool` | `true` | no |
-| enable\_active\_active | If true, an active-active Virtual Network Gateway will be created. An active-active gateway requires a HighPerformance or an UltraPerformance sku. If false, an active-standby gateway will be created. Defaults to false. | `bool` | `false` | no |
-| enable\_bgp | If true, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway. Defaults to false | `bool` | `false` | no |
-| environment | Environment (e.g. `prod`, `dev`, `staging`). | `string` | `null` | no |
-| eventhub\_authorization\_rule\_id | Specifies the ID of an Event Hub Namespace Authorization Rule used to send Diagnostics Data. | `string` | `null` | no |
-| eventhub\_name | Specifies the name of the Event Hub where Diagnostics Data should be sent. | `string` | `null` | no |
-| express\_route\_circuit\_id | The ID of the Express Route Circuit when creating an ExpressRoute connection | `string` | `null` | no |
-| extra\_tags | Variable to pass extra tags. | `map(string)` | `null` | no |
-| gateway\_connection\_protocol | The IKE protocol version to use. Possible values are IKEv1 and IKEv2. Defaults to IKEv2 | `string` | `"IKEv2"` | no |
-| gateway\_connection\_type | The type of connection. Valid options are IPsec (Site-to-Site), ExpressRoute (ExpressRoute), and Vnet2Vnet (VNet-to-VNet) | `string` | `"IPsec"` | no |
-| gateway\_type | The type of the Virtual Network Gateway. Valid options are Vpn or ExpressRoute | `string` | `"Vpn"` | no |
-| ip\_configuration\_name | Name for the ip\_configuration | `string` | `"vnetGatewayConfig"` | no |
-| label\_order | The order of labels used to construct resource names or tags. If not specified, defaults to ['name', 'environment', 'location']. | `list(string)` | <pre>[<br>  "name",<br>  "environment",<br>  "location"<br>]</pre> | no |
-| local\_bgp\_settings | Local Network Gateway's BGP speaker settings | `list(object({ asn_number = number, peering_address = string, peer_weight = number }))` | `null` | no |
-| local\_networks | List of local virtual network connections to connect to gateway | `list(object({ local_gw_name = string, local_gateway_address = string, local_address_space = list(string), shared_key = string }))` | `[]` | no |
-| local\_networks\_ipsec\_policy | IPSec policy for local networks. Only a single policy can be defined for a connection. | `map(string)` | `null` | no |
-| location | The location/region where the virtual network is created. | `string` | `"canadacentral"` | no |
-| log\_analytics\_destination\_type | Possible values are AzureDiagnostics and Dedicated, default to AzureDiagnostics. When set to Dedicated, logs sent to a Log Analytics workspace will go into resource specific tables, instead of the legacy AzureDiagnostics table. | `string` | `"AzureDiagnostics"` | no |
-| log\_analytics\_workspace\_id | n/a | `string` | `null` | no |
-| log\_category\_pip | Categories of logs to be recorded in diagnostic setting for vpngw. | `list(string)` | <pre>[<br>  "DDoSProtectionNotifications"<br>]</pre> | no |
-| log\_category\_vpngw | Categories of logs to be recorded in diagnostic setting for pip\_gw. | `list(string)` | <pre>[<br>  "GatewayDiagnosticLog"<br>]</pre> | no |
-| managedby | ManagedBy, eg 'terraform-az-modules'. | `string` | `"terraform-az-modules"` | no |
-| metric\_enabled | Whether metric diagnonsis should be enable in diagnostic settings for vpn module. | `bool` | `true` | no |
-| name | Name  (e.g. `app` or `cluster`). | `string` | `""` | no |
-| peer\_virtual\_network\_gateway\_id | The ID of the peer virtual network gateway when creating a VNet-to-VNet connection | `string` | `null` | no |
-| public\_ip\_allocation\_method | Defines the allocation method for this IP address. Possible values are Static or Dynamic. Defaults to Dynamic | `string` | `"Static"` | no |
-| public\_ip\_sku | The SKU of the Public IP. Accepted values are Basic and Standard. Defaults to Basic | `string` | `"Standard"` | no |
-| public\_ip\_zones | Zones for the VPN public IP. Required for \*AZ gateway SKUs. | `list(string)` | `[]` | no |
-| repository | Terraform current module repo | `string` | `"https://github.com/terraform-az-modules/terraform-azure-vpn"` | no |
-| resource\_group\_name | The name of an existing resource group to be imported. | `string` | `null` | no |
-| resource\_position\_prefix | Controls the placement of the resource type keyword (e.g., "vnet", "ddospp") in the resource name.<br><br>- If true, the keyword is prepended: "vnet-core-dev".<br>- If false, the keyword is appended: "core-dev-vnet".<br><br>This helps maintain naming consistency based on organizational preferences. | `bool` | `true` | no |
-| root\_certificate\_name | Name for the root certificate in VPN client configuration | `string` | `"point-to-site-root-certifciate"` | no |
-| sku | Configuration of the size and capacity of the virtual network gateway | `string` | `"VpnGw1"` | no |
-| storage\_account\_id | The ID of the Storage Account where logs should be sent. | `string` | `null` | no |
-| sts\_vpn | Set to false to prevent the module from creating sts vpn resources. | `bool` | `false` | no |
-| subnet\_id | The ID of the Subnet where this Network Interface should be located in. | `string` | `""` | no |
-| vpn\_ad | Set to false to prevent the module from creating vpn ad resources. | `bool` | `false` | no |
-| vpn\_client\_configuration | Virtual Network Gateway client configuration to accept IPSec point-to-site connections | `object({ address_space = string, vpn_client_protocols = list(string), aad_tenant = string, aad_audience = string, aad_issuer = string, vpn_auth_types = list(string) })` | `null` | no |
-| vpn\_client\_configuration\_c | Virtual Network Gateway client configuration to accept IPSec point-to-site connections | `object({ address_space = string, vpn_client_protocols = list(string), certificate = string })` | `null` | no |
-| vpn\_gw\_generation | The Generation of the Virtual Network gateway. Possible values include Generation1, Generation2 or None | `string` | `"Generation1"` | no |
-| vpn\_gw\_sku | Configuration of the size and capacity of the virtual network gateway. Valid options are Basic, VpnGw3, VpnGw2, VpnGw3, VpnGw4,VpnGw5, VpnGw3AZ, VpnGw3, VpnGw3AZ,VpnGw4AZ and VpnGw5AZ and depend on the type, vpn\_type and generation arguments | `string` | `"VpnGw1"` | no |
-| vpn\_type | The routing type of the Virtual Network Gateway. Valid options are RouteBased or PolicyBased. Defaults to RouteBased | `string` | `"RouteBased"` | no |
+| <a name="input_aa_ip_configuration_name"></a> [aa\_ip\_configuration\_name](#input\_aa\_ip\_configuration\_name) | Name for the active-active ip\_configuration | `string` | `"vnetGatewayAAConfig"` | no |
+| <a name="input_certification_enable"></a> [certification\_enable](#input\_certification\_enable) | Set to true to create the gateway with a certificate point-to-site configuration. Cannot be combined with `vpn_ad` or `sts_vpn`, which create a gateway with the same name. | `bool` | `false` | no |
+| <a name="input_custom_name"></a> [custom\_name](#input\_custom\_name) | Override default naming convention | `string` | `null` | no |
+| <a name="input_deployment_mode"></a> [deployment\_mode](#input\_deployment\_mode) | Specifies how the infrastructure/resource is deployed | `string` | `"terraform"` | no |
+| <a name="input_diagnostic_setting_enable"></a> [diagnostic\_setting\_enable](#input\_diagnostic\_setting\_enable) | DEPRECATED: use `diagnostic_settings`. Creates one diagnostic setting on the gateway and one on its primary public IP, sending to `log_analytics_workspace_id`, `storage_account_id` or the event hub inputs below. Removed in the next major release. | `bool` | `false` | no |
+| <a name="input_diagnostic_settings"></a> [diagnostic\_settings](#input\_diagnostic\_settings) | Diagnostic settings for the virtual network gateway, keyed by any static name. Each needs at least one destination.<br/><br/>- `name` - (Optional) Setting name. Defaults to a name built from the key and the module name.<br/>- `log_categories` - (Optional) Log categories, e.g. `GatewayDiagnosticLog`, `TunnelDiagnosticLog`. Default `[]`.<br/>- `log_groups` - (Optional) Log category groups, `allLogs` or `audit`. Default `["allLogs"]`. Set `[]` when using `log_categories`.<br/>- `metric_categories` - (Optional) Metric categories. Default `["AllMetrics"]`.<br/>- `log_analytics_destination_type` - (Optional) `Dedicated` (resource specific tables) or `AzureDiagnostics`. Default `Dedicated`.<br/>- `workspace_resource_id` - (Optional) Log Analytics workspace ID.<br/>- `storage_account_resource_id` - (Optional) Storage account ID.<br/>- `event_hub_authorization_rule_resource_id` - (Optional) Event Hub namespace authorization rule ID.<br/>- `event_hub_name` - (Optional) Event Hub name. Defaults to one per category when unset.<br/>- `marketplace_partner_resource_id` - (Optional) Marketplace partner solution ID. | <pre>map(object({<br/>    name                                     = optional(string, null)<br/>    log_categories                           = optional(set(string), [])<br/>    log_groups                               = optional(set(string), ["allLogs"])<br/>    metric_categories                        = optional(set(string), ["AllMetrics"])<br/>    log_analytics_destination_type           = optional(string, "Dedicated")<br/>    workspace_resource_id                    = optional(string, null)<br/>    storage_account_resource_id              = optional(string, null)<br/>    event_hub_authorization_rule_resource_id = optional(string, null)<br/>    event_hub_name                           = optional(string, null)<br/>    marketplace_partner_resource_id          = optional(string, null)<br/>  }))</pre> | `{}` | no |
+| <a name="input_enable"></a> [enable](#input\_enable) | Flag to control the module creation. | `bool` | `true` | no |
+| <a name="input_enable_active_active"></a> [enable\_active\_active](#input\_enable\_active\_active) | If true, an active-active Virtual Network Gateway is created with a second public IP for the second ip\_configuration. Ignored when `sku` is Basic. If false, an active-standby gateway is created. Defaults to false. | `bool` | `false` | no |
+| <a name="input_enable_bgp"></a> [enable\_bgp](#input\_enable\_bgp) | If true, BGP (Border Gateway Protocol) is enabled for this Virtual Network Gateway. Ignored when `sku` is Basic. Defaults to false. | `bool` | `false` | no |
+| <a name="input_environment"></a> [environment](#input\_environment) | Environment (e.g. `prod`, `dev`, `staging`). | `string` | `null` | no |
+| <a name="input_eventhub_authorization_rule_id"></a> [eventhub\_authorization\_rule\_id](#input\_eventhub\_authorization\_rule\_id) | DEPRECATED: use `diagnostic_settings[*].event_hub_authorization_rule_resource_id`. Event Hub Namespace Authorization Rule for the settings created by `diagnostic_setting_enable`. Removed in the next major release. | `string` | `null` | no |
+| <a name="input_eventhub_name"></a> [eventhub\_name](#input\_eventhub\_name) | DEPRECATED: use `diagnostic_settings[*].event_hub_name`. Event Hub for the settings created by `diagnostic_setting_enable`. Removed in the next major release. | `string` | `null` | no |
+| <a name="input_express_route_circuit_id"></a> [express\_route\_circuit\_id](#input\_express\_route\_circuit\_id) | The ID of the Express Route Circuit when creating an ExpressRoute connection | `string` | `null` | no |
+| <a name="input_extra_tags"></a> [extra\_tags](#input\_extra\_tags) | Variable to pass extra tags. | `map(string)` | `{}` | no |
+| <a name="input_gateway_connection_protocol"></a> [gateway\_connection\_protocol](#input\_gateway\_connection\_protocol) | The IKE protocol version of IPsec connections on VpnGw1 to VpnGw3 and VpnGw1AZ to VpnGw3AZ gateways. Possible values are IKEv1 and IKEv2. Defaults to IKEv2 | `string` | `"IKEv2"` | no |
+| <a name="input_gateway_connection_type"></a> [gateway\_connection\_type](#input\_gateway\_connection\_type) | The type of connection. Valid options are IPsec (Site-to-Site), ExpressRoute (ExpressRoute), and Vnet2Vnet (VNet-to-VNet) | `string` | `"IPsec"` | no |
+| <a name="input_gateway_type"></a> [gateway\_type](#input\_gateway\_type) | The type of the Virtual Network Gateway. Valid options are Vpn or ExpressRoute | `string` | `"Vpn"` | no |
+| <a name="input_ip_configuration_name"></a> [ip\_configuration\_name](#input\_ip\_configuration\_name) | Name for the ip\_configuration | `string` | `"vnetGatewayConfig"` | no |
+| <a name="input_label_order"></a> [label\_order](#input\_label\_order) | The order of labels used to construct resource names or tags. If not specified, defaults to ['name', 'environment', 'location']. | `list(string)` | <pre>[<br/>  "name",<br/>  "environment",<br/>  "location"<br/>]</pre> | no |
+| <a name="input_local_bgp_settings"></a> [local\_bgp\_settings](#input\_local\_bgp\_settings) | BGP speaker settings of the local network gateways, by position: entry N applies to `local_networks[N]`.<br/>Local network gateways without an entry get no BGP settings.<br/><br/>- `asn_number` - (Required) BGP ASN of the on-premises device.<br/>- `peering_address` - (Required) BGP peering address of the on-premises device.<br/>- `peer_weight` - (Optional) Weight added to routes learned from this peer. | <pre>list(object({<br/>    asn_number      = number<br/>    peering_address = string<br/>    peer_weight     = optional(number)<br/>  }))</pre> | `[]` | no |
+| <a name="input_local_networks"></a> [local\_networks](#input\_local\_networks) | Local networks to connect to the gateway. One local network gateway and one connection is created per entry.<br/>Sensitive because each entry carries the connection's shared key.<br/><br/>- `local_gw_name` - (Required) Name suffix of the local network gateway and its connection.<br/>- `local_gateway_address` - (Required) Public IP address of the on-premises VPN device.<br/>- `local_address_space` - (Optional) Address prefixes of the on-premises network. Default `[]`.<br/>- `shared_key` - (Optional) IPsec shared key of the connection. | <pre>list(object({<br/>    local_gw_name         = string<br/>    local_gateway_address = string<br/>    local_address_space   = optional(list(string), [])<br/>    shared_key            = optional(string)<br/>  }))</pre> | `[]` | no |
+| <a name="input_local_networks_ipsec_policy"></a> [local\_networks\_ipsec\_policy](#input\_local\_networks\_ipsec\_policy) | IPSec policy for local networks. Only a single policy can be defined for a connection. | `map(string)` | `null` | no |
+| <a name="input_location"></a> [location](#input\_location) | The location/region where the virtual network is created. | `string` | `"canadacentral"` | no |
+| <a name="input_lock"></a> [lock](#input\_lock) | Management lock on the virtual network gateway. Default `null` (no lock).<br/><br/>- `kind` - (Required) `CanNotDelete` or `ReadOnly`.<br/>- `name` - (Optional) Lock name. Defaults to `lock-<kind>`. | <pre>object({<br/>    kind = string<br/>    name = optional(string, null)<br/>  })</pre> | `null` | no |
+| <a name="input_log_analytics_destination_type"></a> [log\_analytics\_destination\_type](#input\_log\_analytics\_destination\_type) | DEPRECATED: use `diagnostic_settings[*].log_analytics_destination_type`. AzureDiagnostics or Dedicated, for the settings created by `diagnostic_setting_enable`. Removed in the next major release. | `string` | `"AzureDiagnostics"` | no |
+| <a name="input_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#input\_log\_analytics\_workspace\_id) | DEPRECATED: use `diagnostic_settings[*].workspace_resource_id`. Log Analytics workspace for the settings created by `diagnostic_setting_enable`. Removed in the next major release. | `string` | `null` | no |
+| <a name="input_log_category_pip"></a> [log\_category\_pip](#input\_log\_category\_pip) | DEPRECATED: log categories of the public IP setting created by `diagnostic_setting_enable`. Removed in the next major release. | `list(string)` | <pre>[<br/>  "DDoSProtectionNotifications"<br/>]</pre> | no |
+| <a name="input_log_category_vpngw"></a> [log\_category\_vpngw](#input\_log\_category\_vpngw) | DEPRECATED: use `diagnostic_settings[*].log_categories`. Log categories of the gateway setting created by `diagnostic_setting_enable`. Removed in the next major release. | `list(string)` | <pre>[<br/>  "GatewayDiagnosticLog"<br/>]</pre> | no |
+| <a name="input_managedby"></a> [managedby](#input\_managedby) | ManagedBy, eg 'terraform-az-modules'. | `string` | `"terraform-az-modules"` | no |
+| <a name="input_metric_enabled"></a> [metric\_enabled](#input\_metric\_enabled) | DEPRECATED: use `diagnostic_settings[*].metric_categories`. Sends AllMetrics in the settings created by `diagnostic_setting_enable`. Removed in the next major release. | `bool` | `true` | no |
+| <a name="input_name"></a> [name](#input\_name) | Name  (e.g. `app` or `cluster`). | `string` | `""` | no |
+| <a name="input_peer_virtual_network_gateway_id"></a> [peer\_virtual\_network\_gateway\_id](#input\_peer\_virtual\_network\_gateway\_id) | The ID of the peer virtual network gateway when creating a VNet-to-VNet connection | `string` | `null` | no |
+| <a name="input_public_ip_allocation_method"></a> [public\_ip\_allocation\_method](#input\_public\_ip\_allocation\_method) | Defines the allocation method for the gateway public IPs. Possible values are Static or Dynamic. Defaults to Static. | `string` | `"Static"` | no |
+| <a name="input_public_ip_sku"></a> [public\_ip\_sku](#input\_public\_ip\_sku) | The SKU of the gateway public IPs. Accepted values are Basic and Standard. Defaults to Standard. | `string` | `"Standard"` | no |
+| <a name="input_public_ip_zones"></a> [public\_ip\_zones](#input\_public\_ip\_zones) | Zones for the VPN public IP. Required for *AZ gateway SKUs. | `list(string)` | `[]` | no |
+| <a name="input_repository"></a> [repository](#input\_repository) | Terraform current module repo | `string` | `"https://github.com/terraform-az-modules/terraform-azure-vpn"` | no |
+| <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | The name of an existing resource group to be imported. | `string` | `null` | no |
+| <a name="input_resource_position_prefix"></a> [resource\_position\_prefix](#input\_resource\_position\_prefix) | Controls the placement of the resource type keyword (e.g., "vnet", "ddospp") in the resource name.<br/><br/>- If true, the keyword is prepended: "vnet-core-dev".<br/>- If false, the keyword is appended: "core-dev-vnet".<br/><br/>This helps maintain naming consistency based on organizational preferences. | `bool` | `true` | no |
+| <a name="input_role_assignments"></a> [role\_assignments](#input\_role\_assignments) | Azure RBAC role assignments on the virtual network gateway, keyed by any static name.<br/><br/>- `role_definition_id_or_name` - (Required) Role definition ID (`/providers/Microsoft.Authorization/roleDefinitions/...`) or built-in role name, e.g. `Network Contributor`.<br/>- `principal_id` - (Required) Object ID of the user, group or service principal.<br/>- `description` - (Optional) Description of the assignment.<br/>- `skip_service_principal_aad_check` - (Optional) Skip the Entra ID check for a new service principal. Default `false`.<br/>- `condition` - (Optional) ABAC condition.<br/>- `condition_version` - (Optional) Condition version, `2.0`.<br/>- `delegated_managed_identity_resource_id` - (Optional) Delegated managed identity resource ID (cross tenant).<br/>- `principal_type` - (Optional) `User`, `Group` or `ServicePrincipal`. | <pre>map(object({<br/>    role_definition_id_or_name             = string<br/>    principal_id                           = string<br/>    description                            = optional(string, null)<br/>    skip_service_principal_aad_check       = optional(bool, false)<br/>    condition                              = optional(string, null)<br/>    condition_version                      = optional(string, null)<br/>    delegated_managed_identity_resource_id = optional(string, null)<br/>    principal_type                         = optional(string, null)<br/>  }))</pre> | `{}` | no |
+| <a name="input_root_certificate_name"></a> [root\_certificate\_name](#input\_root\_certificate\_name) | Name for the root certificate in VPN client configuration | `string` | `"point-to-site-root-certifciate"` | no |
+| <a name="input_sku"></a> [sku](#input\_sku) | SKU (size and capacity) of the virtual network gateway, e.g. `VpnGw1`, `VpnGw2AZ` or `ErGw1AZ`. The valid set depends on `gateway_type`, `vpn_type` and `vpn_gw_generation`. | `string` | `"VpnGw1"` | no |
+| <a name="input_storage_account_id"></a> [storage\_account\_id](#input\_storage\_account\_id) | DEPRECATED: use `diagnostic_settings[*].storage_account_resource_id`. Storage Account for the settings created by `diagnostic_setting_enable`. Removed in the next major release. | `string` | `null` | no |
+| <a name="input_sts_vpn"></a> [sts\_vpn](#input\_sts\_vpn) | Set to false to prevent the module from creating sts vpn resources. | `bool` | `false` | no |
+| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | The ID of the Subnet where this Network Interface should be located in. | `string` | `""` | no |
+| <a name="input_vpn_ad"></a> [vpn\_ad](#input\_vpn\_ad) | Set to false to prevent the module from creating vpn ad resources. | `bool` | `false` | no |
+| <a name="input_vpn_client_configuration"></a> [vpn\_client\_configuration](#input\_vpn\_client\_configuration) | Virtual Network Gateway client configuration to accept IPSec point-to-site connections | `object({ address_space = string, vpn_client_protocols = list(string), aad_tenant = string, aad_audience = string, aad_issuer = string, vpn_auth_types = list(string) })` | `null` | no |
+| <a name="input_vpn_client_configuration_c"></a> [vpn\_client\_configuration\_c](#input\_vpn\_client\_configuration\_c) | Virtual Network Gateway client configuration to accept IPSec point-to-site connections | `object({ address_space = string, vpn_client_protocols = list(string), certificate = string })` | `null` | no |
+| <a name="input_vpn_gw_generation"></a> [vpn\_gw\_generation](#input\_vpn\_gw\_generation) | The Generation of the Virtual Network gateway. Possible values include Generation1, Generation2 or None | `string` | `"Generation1"` | no |
+| <a name="input_vpn_gw_sku"></a> [vpn\_gw\_sku](#input\_vpn\_gw\_sku) | DEPRECATED: use `sku`, which sets the gateway SKU. Only `Basic` has an effect here: it turns off BGP and active-active, as before. Removed in the next major release. | `string` | `"VpnGw1"` | no |
+| <a name="input_vpn_type"></a> [vpn\_type](#input\_vpn\_type) | The routing type of the Virtual Network Gateway. Valid options are RouteBased or PolicyBased. Defaults to RouteBased | `string` | `"RouteBased"` | no |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| local\_network\_gw\_connection\_id | The ID of the Virtual Network Gateway Connection. |
-| local\_network\_gw\_id | The ID of the Local Network Gateway. |
-| vpn\_gw\_id | The ID of the active Virtual Network Gateway. |
-
+| <a name="output_local_network_gw_connection_id"></a> [local\_network\_gw\_connection\_id](#output\_local\_network\_gw\_connection\_id) | The ID of the Virtual Network Gateway Connection. |
+| <a name="output_local_network_gw_id"></a> [local\_network\_gw\_id](#output\_local\_network\_gw\_id) | The ID of the Local Network Gateway. |
+| <a name="output_name"></a> [name](#output\_name) | The name of the virtual network gateway, or null when no gateway is created. |
+| <a name="output_public_ip_ids"></a> [public\_ip\_ids](#output\_public\_ip\_ids) | IDs of the gateway public IPs: the primary one, then the active-active one when enabled. |
+| <a name="output_resource"></a> [resource](#output\_resource) | The whole virtual network gateway object. Sensitive because the provider marks `vpn_client_configuration.radius_server_secret` as sensitive. |
+| <a name="output_resource_id"></a> [resource\_id](#output\_resource\_id) | The ID of the virtual network gateway, or null when no gateway is created. |
+| <a name="output_vpn_gw_id"></a> [vpn\_gw\_id](#output\_vpn\_gw\_id) | The ID of the active Virtual Network Gateway. Same value as `resource_id`. |

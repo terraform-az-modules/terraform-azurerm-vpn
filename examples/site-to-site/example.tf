@@ -88,9 +88,9 @@ module "vpn" {
   local_networks = [
     {
       local_gw_name         = "app-test-onpremise"
-      local_gateway_address = "20.232.135.45"
-      local_address_space   = ["30.1.0.0/16"]
-      shared_key            = "xpCGkHTBQmDvZK9HnLr7DAvH"
+      local_gateway_address = "203.0.113.10" # documentation range (RFC 5737): use your VPN device's public IP
+      local_address_space   = ["192.168.0.0/16"]
+      shared_key            = "replace-with-your-shared-key" # placeholder: pass a real key from a secret store
     },
   ]
   local_networks_ipsec_policy = {

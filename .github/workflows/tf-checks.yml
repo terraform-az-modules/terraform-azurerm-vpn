@@ -8,6 +8,20 @@ permissions:
   contents: read
 
 jobs:
+   basic-example:
+    uses: clouddrove/github-shared-workflows/.github/workflows/smurf-tf-checks.yml@v2
+    secrets: inherit
+    with:
+      working_directory: './examples/basic/'
+      provider: none
+
+   complete-example:
+    uses: clouddrove/github-shared-workflows/.github/workflows/smurf-tf-checks.yml@v2
+    secrets: inherit
+    with:
+      working_directory: './examples/complete/'
+      provider: none
+
    site-to-site-example:
     uses: clouddrove/github-shared-workflows/.github/workflows/smurf-tf-checks.yml@v2
     secrets: inherit
